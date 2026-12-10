@@ -70,12 +70,12 @@ def main():
             open(outpath, "w").close()
         return
     n, m, q = nums[0], nums[1], nums[2]
-    base = 3
-    us = nums[base:base + 3 * m:3]
-    vs = nums[base + 1:base + 3 * m:3]
-    ws = nums[base + 2:base + 3 * m:3]
+    end = 3 + 3 * m
+    us = nums[3:end:3]
+    vs = nums[4:end:3]
+    ws = nums[5:end:3]
     max_w = max(ws) if ws else 0
-    base = 3 + 3 * m
+    base = end
     ss = nums[base:base + 2 * q:2]
     ts = nums[base + 1:base + 2 * q:2]
     del nums, data
